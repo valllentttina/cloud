@@ -1,11 +1,9 @@
 # Лабораторная работа №2. Amazon EC2
 
-[Задание из Moodle](Задание.txt)
-
 **Студентка** Valentina Patrascu, IA2404  
 **Специальность** Informatică aplicată  
 **Выбранный уровень** продвинутый  
-**Приложение** TimeCapsule (`open_capsules_php_functional`), вариант A  
+**Приложение** [TimeCapsule](timecapsule/) (`open_capsules_php_functional`), вариант A  
 **Регион** Europe (Stockholm), `eu-north-1`  
 **Публичный репозиторий** [valllentttina-cloud/timecapsule](https://github.com/valllentttina-cloud/timecapsule)
 
