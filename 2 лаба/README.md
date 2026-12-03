@@ -1,14 +1,5 @@
 # Лабораторная работа №2. Amazon EC2
 
-**Студентка** Valentina Patrascu, IA2404  
-**Специальность** Informatică aplicată  
-**Выбранный уровень** продвинутый  
-**Приложение** [TimeCapsule](timecapsule/) (`open_capsules_php_functional`), вариант A  
-**Регион** Europe (Stockholm), `eu-north-1`  
-**Публичный репозиторий** [valllentttina-cloud/timecapsule](https://github.com/valllentttina-cloud/timecapsule)
-
-Методичка указывает Франкфурт (`eu-central-1`). AWS закрепил текущий бесплатный проект за Стокгольмом и требует смены плана для доступа к Франкфурту. По согласованию со студенткой работа продолжена в Стокгольме.
-
 ## Практическая часть
 
 ### Задание 1. AWS Budgets
