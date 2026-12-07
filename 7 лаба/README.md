@@ -108,7 +108,7 @@ flowchart LR
   Mailer -->|notifications| DB
 ```
 
-[ADR 0006. Фоновые задачи](0006-background-jobs.md)
+
 
 ## Контрольные вопросы
 
