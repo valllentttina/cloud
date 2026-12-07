@@ -78,7 +78,6 @@ TimeCapsule использует общий обработчик PHP-сесси�
 
 ![Схема TimeCapsule в двух зонах](architecture.svg)
 
-[ADR 0005. Хранение сессий TimeCapsule](0005-session-storage.md)
 
 ## Контрольные вопросы
 
