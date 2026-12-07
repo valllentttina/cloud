@@ -1,14 +1,6 @@
 # Лабораторная работа №5. Amazon RDS
 
-**Valentina Patrascu**, IA2404 · Informatică aplicată
-
-**Уровень** — продвинутый
-
-**Приложение** — [TimeCapsule](https://github.com/valllentttina-cloud/timecapsule)
-
 ## Размещение и доступ к базе
-
-AWS отклонил запрос к RDS во Франкфурте политикой аккаунта. Для работы использована сеть TimeCapsule в Стокгольме.
 
 Группа `lab5-db-subnets` включает две приватные подсети в разных зонах: `10.14.10.0/24` в `eu-north-1a` и `10.14.11.0/24` в `eu-north-1b`. Сервер приложения получил дополнительную группу `lab5-web-sg`. Единственное входящее правило `lab5-rds-sg` разрешает TCP 5432 от `lab5-web-sg`.
 
@@ -150,14 +142,13 @@ AWS принял создание приватной базы приложени
 
 ## Обслуживание RDS
 
-Во время перезагрузки запрос к `/health` показал ошибку соединения с базой, после завершения снова вернул `ok`. В выводе ниже оставлены первое наблюдение ошибки и подтверждение восстановления.
-
+Во время перезагрузки запрос к `/health` показал ошибку соединения с базой, после завершения снова вернул `ok`
 ```text
 08:05:03Z {"status":"error","db":"error","hint":"Cannot connect to the database. Check DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD.","hostname":"ip-10-14-0-88.eu-north-1.compute.internal"}
 08:05:16Z {"status":"ok","db":"ok","hostname":"ip-10-14-0-88.eu-north-1.compute.internal"}
 ```
 
-Пробное расписание EventBridge сработало в 10:09 по Кишинёву. RDS перешла в `stopping`, а `/health` показал ошибку базы. После этого постоянное расписание включено и проверено в AWS: каждый день в 23:00 по `Europe/Chisinau`.
+Пробное расписание EventBridge сработало  RDS перешла в `stopping`, а `/health` показал ошибку базы. После этого постоянное расписание включено и проверено в AWS: каждый день в 23:00 по `Europe/Chisinau`.
 
 CloudTrail подтвердил вызов `StopDBInstance` в 10:09:44 по Кишинёву от роли `timecapsule-dev-scheduler-role`. В записи события нет кода ошибки.
 
@@ -181,9 +172,7 @@ flowchart LR
   Browser -->|Подписанная ссылка| S3
 ```
 
-[ADR 0004. Размещение базы](https://github.com/valllentttina-cloud/timecapsule/blob/main/docs/adr/0004-database-hosting.md)
 
-## Завершение работы
 
 В конце проверки остановлены сервер приложения и bastion. AWS подтвердил статус `Stopped` для `timecapsule-dev-rds`. Расписание `timecapsule-dev-rds-nightly-stop` осталось включено на 23:00 по Кишинёву.
 
